@@ -17,7 +17,7 @@ export function MercadoPagoPayment({ items,total,settings,onMethod }: {items:Car
   const copy=async()=>{try{await navigator.clipboard.writeText(total.toFixed(2).replace(".",","));toast.success("Valor exato copiado!");}catch{toast.error("Não foi possível copiar o valor.");}};
   const pay=async(method:"card"|"boleto")=>{
     onMethod(method==="boleto" ? "Boleto" : "Cartão");
-    if(!availability.data?.automatic){setFallback(method==="boleto" ? safeExternalUrl(settings.boletoLink) || link : link);return;}
+    if(!availability.data?.automatic){const destination=method==="boleto" ? safeExternalUrl(settings.boletoLink) || link : link;setFallback(destination);window.open(destination,"_blank","noopener,noreferrer");return;}
     const popup=window.open("about:blank","_blank");if(popup)popup.opener=null;
     setBusy(true);try{const result=await preference({data:{items:items.map(i=>({id:i.id,price:i.price})),method}});if(result.automatic){if(popup)popup.location.href=result.url;else setFallback(result.url);}else{popup?.close();setFallback(result.url);if(result.error)toast.error("Checkout automático indisponível. Use o pagamento por link.");}}catch{popup?.close();toast.error("Confira os presentes da sacola e tente novamente.");}finally{setBusy(false);}
   };

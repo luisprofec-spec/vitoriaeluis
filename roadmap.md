@@ -6,15 +6,16 @@
 - [x] 4 cartões postais com prévia no checkout
 - [x] Sigilo: nenhum total na página pública
 - [x] Botão "Agradecer no WhatsApp" com template
-- [ ] Eliminar dados fictícios durante carregamento e atualizar título com identidade real
-- [ ] Lista de convidados: cadastro, lote, filtros, edição, exclusão e CSV
-- [ ] RSVP independente e restrito à lista, com limite de acompanhantes
-- [ ] Pagamentos pendentes apenas após confirmação do visitante; comprovante, conferência e liberação
-- [ ] Convites de administradores, ativação segura e revogação de acesso
-- [ ] Menus informativos editáveis, ordenação e navegação pública desktop/mobile
-- [ ] Testar regras e verificar os fluxos completos no site e painel
-- [ ] Administrador principal protegido, preservação dos acessos existentes, primeiro acesso, link por e-mail e recuperação de senha
-- [ ] Mercado Pago por valor exato com alternativa sem credencial; boleto vinculado ao presente
-- [ ] Menus com múltiplas fotos, links individuais, tamanho, disposição e prévias de conteúdo/posição
-- [ ] Importação local CSV/TXT/Excel com prévia antes de salvar convidados
-- [ ] Remover somente os registros temporários criados nos testes e preservar todos os dados reais
+- [x] Eliminar dados fictícios durante carregamento e atualizar título com identidade real
+- [x] Lista de convidados: cadastro, lote, filtros, edição, exclusão e CSV
+- [x] RSVP independente e restrito à lista, com limite de acompanhantes
+- [x] Pagamentos pendentes apenas após confirmação do visitante; comprovante, conferência e liberação
+- [x] Convites de administradores, ativação segura e revogação de acesso
+- [x] Menus informativos editáveis, ordenação e navegação pública desktop/mobile
+- [x] Testar regras e verificar os fluxos completos disponíveis no site e painel
+- [x] Administrador principal protegido, preservação dos acessos existentes, primeiro acesso, link por e-mail e recuperação de senha
+- [x] Mercado Pago preparado para valor exato com alternativa sem credencial; boleto vinculado ao presente
+- [x] Menus com múltiplas fotos, links individuais, tamanho, disposição e prévias de conteúdo/posição
+- [x] Importação local CSV/TXT/Excel com prévia antes de salvar convidados
+- [x] Remover somente os registros temporários criados nos testes e preservar todos os dados reais
+- [ ] Ativar e verificar checkout automático Mercado Pago — depende de MERCADO_PAGO_ACCESS_TOKEN do titular
