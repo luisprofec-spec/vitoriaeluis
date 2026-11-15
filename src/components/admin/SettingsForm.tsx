@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PIX_TYPES, useSaveSettings, type Settings, type Venue } from "@/lib/wedding";
 import { AdminInvites } from "@/components/admin/AdminInvites";
+import { Textarea } from "@/components/ui/textarea";
+import { useQuery } from "@tanstack/react-query";
+import { getPaymentAvailability } from "@/lib/mercadopago.functions";
 
 function F({ label, children }: { label: string; children: ReactNode }) {
   return <div className="space-y-1.5"><Label>{label}</Label>{children}</div>;
@@ -16,6 +19,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   const [s, setS] = useState(settings);
   useEffect(() => setS(settings), [settings]);
   const save = useSaveSettings();
+  const payment = useQuery({queryKey:["payment-availability"],queryFn:()=>getPaymentAvailability()});
   const venue = (k: "ceremony" | "reception", f: keyof Venue, v: string) => setS({ ...s, [k]: { ...s[k], [f]: v } });
   return (
     <div className="space-y-8 py-6">
@@ -44,6 +48,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           </div>
         ))}
       </section>
+      <section className="space-y-4"><h3 className="text-xl">Mercado Pago e Boleto Bancário</h3><p className="text-sm text-muted-foreground">{payment.data?.automatic ? "Checkout automático ativo" : "Pagamento por link · valor exato disponível para copiar"}</p><F label="Link Mercado Pago"><Input aria-label="Link Mercado Pago" type="url" value={s.mercadoPagoLink} onChange={e=>setS({...s,mercadoPagoLink:e.target.value})}/></F><F label="Dados bancários / Nubank (opcional)"><Textarea aria-label="Dados bancários / Nubank" rows={3} value={s.bankDetails} onChange={e=>setS({...s,bankDetails:e.target.value})}/></F></section>
       <section className="space-y-4"><h3 className="text-xl">Trilha Sonora dos Noivos</h3>
         <div className="flex items-center gap-3"><Switch id="me" checked={s.musicEnabled} onCheckedChange={(v) => setS({ ...s, musicEnabled: v })} /><Label htmlFor="me">Ativar Música de Fundo</Label></div>
         <div className="grid gap-4 md:grid-cols-2">

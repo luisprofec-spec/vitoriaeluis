@@ -31,4 +31,4 @@ export function guestCsv(guests: GuestRecord[]) {
 }
 export function safeExternalUrl(value: string) { try { const url = new URL(value); return url.protocol === "https:" || url.protocol === "http:" ? url.href : ""; } catch { return ""; } }
 export const inviteSchema = z.object({ email: z.string().trim().email().max(254).transform(v => v.toLowerCase()) });
-export const canRevokeAdmin = (currentUserId: string, targetUserId: string | null) => targetUserId !== currentUserId;
+export const canRevokeAdmin = (currentUserId: string, targetUserId: string | null, role = "admin") => role !== "principal" && targetUserId !== currentUserId;

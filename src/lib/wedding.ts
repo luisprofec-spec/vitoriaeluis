@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { getWeddingSettings } from "@/lib/settings.functions";
+import { DEFAULT_MERCADO_PAGO_LINK } from "@/lib/payments";
 
 export type Venue = { time: string; place: string; address: string };
 export type Settings = {
@@ -12,6 +13,7 @@ export type Settings = {
   pixType: string; pixKey: string; pixCity: string; whatsapp: string; cardLink: string; boletoLink: string; goal: number;
   heroImages: string[];
   musicEnabled: boolean; musicTitle: string; musicUrl: string; musicLoop: boolean;
+  mercadoPagoLink: string; bankDetails: string;
 };
 export const DEFAULT_SETTINGS: Settings = {
   partner1: "", partner2: "", tagline: "", story: "",
@@ -19,6 +21,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ceremony: { time: "", place: "", address: "" }, reception: { time: "", place: "", address: "" },
   heroImages: [], musicEnabled: false, musicTitle: "", musicUrl: "", musicLoop: true,
   pixType: "E-mail", pixKey: "", pixCity: "", whatsapp: "", cardLink: "", boletoLink: "", goal: 0,
+  mercadoPagoLink: DEFAULT_MERCADO_PAGO_LINK, bankDetails: "",
 };
 export const PIX_TYPES = ["E-mail", "CPF", "CNPJ", "Telefone", "Chave aleatória"];
 export const coupleNames = (s: Pick<Settings, "partner1" | "partner2">) => [s.partner1, s.partner2].filter(Boolean).join(" & ");

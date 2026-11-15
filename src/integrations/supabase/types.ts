@@ -63,9 +63,14 @@ export type Database = {
           display_order: number
           id: string
           image_url: string
+          images: Json
           is_active: boolean
           link_label: string
           link_url: string
+          media_mode: string
+          media_position: string
+          media_size: string
+          media_type: string
           title: string
         }
         Insert: {
@@ -74,9 +79,14 @@ export type Database = {
           display_order?: number
           id?: string
           image_url?: string
+          images?: Json
           is_active?: boolean
           link_label?: string
           link_url?: string
+          media_mode?: string
+          media_position?: string
+          media_size?: string
+          media_type?: string
           title: string
         }
         Update: {
@@ -85,9 +95,14 @@ export type Database = {
           display_order?: number
           id?: string
           image_url?: string
+          images?: Json
           is_active?: boolean
           link_label?: string
           link_url?: string
+          media_mode?: string
+          media_position?: string
+          media_size?: string
+          media_type?: string
           title?: string
         }
         Relationships: []
@@ -199,7 +214,10 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          invite_token: string
           invited_by: string | null
+          invited_by_email: string | null
+          role: string
           status: string
           token: string
           user_id: string | null
@@ -208,7 +226,10 @@ export type Database = {
           created_at?: string
           email: string
           id?: string
+          invite_token?: string
           invited_by?: string | null
+          invited_by_email?: string | null
+          role?: string
           status?: string
           token?: string
           user_id?: string | null
@@ -217,7 +238,10 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+          invite_token?: string
           invited_by?: string | null
+          invited_by_email?: string | null
+          role?: string
           status?: string
           token?: string
           user_id?: string | null
@@ -265,6 +289,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_admin_invite_status: {
+        Args: { check_email: string }
+        Returns: string
+      }
       claim_admin_invite: { Args: never; Returns: boolean }
       find_guest: {
         Args: { _name: string }

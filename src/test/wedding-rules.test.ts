@@ -13,5 +13,6 @@ describe("Payment and admin permissions", () => {
   it("only confirmed payments count towards the goal", () => { expect(confirmedTotal([{ status: "pending_confirmation", total: 270 }, { status: "confirmed", total: 100 }, { status: "cancelled", total: 300 }, { status: "Confirmado", total: 50 }])).toBe(150); expect(isPendingPayment("pending_confirmation")).toBe(true); });
   it("invites only valid normalized email addresses", () => { expect(inviteSchema.parse({ email: " Partner@Example.com " }).email).toBe("partner@example.com"); expect(inviteSchema.safeParse({ email: "not-an-email" }).success).toBe(false); });
   it("an administrator cannot revoke their own access", () => { expect(canRevokeAdmin("creator", "creator")).toBe(false); expect(canRevokeAdmin("creator", "partner")).toBe(true); });
+  it("other administrators cannot revoke the principal", () => { expect(canRevokeAdmin("partner", "principal-user", "principal")).toBe(false); expect(canRevokeAdmin("partner", "other-user", "admin")).toBe(true); });
   it("informative menus only allow web links", () => { expect(safeExternalUrl("javascript:alert(1)")).toBe(""); expect(safeExternalUrl("https://maps.google.com/")).toBe("https://maps.google.com/"); });
 });

@@ -13,3 +13,8 @@
 - [ ] Convites de administradores, ativação segura e revogação de acesso
 - [ ] Menus informativos editáveis, ordenação e navegação pública desktop/mobile
 - [ ] Testar regras e verificar os fluxos completos no site e painel
+- [ ] Administrador principal protegido, preservação dos acessos existentes, primeiro acesso, link por e-mail e recuperação de senha
+- [ ] Mercado Pago por valor exato com alternativa sem credencial; boleto vinculado ao presente
+- [ ] Menus com múltiplas fotos, links individuais, tamanho, disposição e prévias de conteúdo/posição
+- [ ] Importação local CSV/TXT/Excel com prévia antes de salvar convidados
+- [ ] Remover somente os registros temporários criados nos testes e preservar todos os dados reais

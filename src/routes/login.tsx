@@ -1,0 +1,3 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { AdminAuth } from "@/components/AdminAuth";
+export const Route=createFileRoute("/login")({head:()=>({meta:[{title:"Acesso Direto · Painel dos Noivos"},{name:"description",content:"Abra seu convite de administrador e entre no painel do casamento."},{property:"og:title",content:"Acesso Direto · Painel dos Noivos"},{property:"og:description",content:"Convite e definição de senha de administrador do casamento."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"},{name:"robots",content:"noindex"}]}),component:AdminAuth});

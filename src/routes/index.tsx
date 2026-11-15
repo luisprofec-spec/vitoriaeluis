@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, Check, Clock, Heart, MapPin, ShoppingBag, Menu, ExternalLink } from "lucide-react";
+import { Calendar, Check, Clock, Heart, MapPin, ShoppingBag, Menu } from "lucide-react";
 import couple from "@/assets/couple.jpg";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -14,7 +14,8 @@ import { Postcard } from "@/components/Postcard";
 import { RsvpSection } from "@/components/RsvpSection";
 import { WeddingLoading } from "@/components/WeddingLoading";
 import { useInfoMenus } from "@/lib/guest-data";
-import { safeExternalUrl } from "@/lib/wedding-rules";
+import { MenuSection } from "@/components/MenuSection";
+import { normalizeMenuImages, type MenuContent } from "@/lib/menu-layout";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { brl, useGifts, coupleNames, fmtDate, fmtLongDate, useCart, useMessages, settingsQuery, weddingDate } from "@/lib/wedding";
 
@@ -136,7 +137,7 @@ function Index() {
         </div>
       </section>
 
-      <RsvpSection />
+      {menus.map(menu => <MenuSection key={menu.id} id={menu.id} menu={{...menu,images:normalizeMenuImages(menu.images,menu.image_url),media_type:menu.media_type as MenuContent["media_type"],media_size:menu.media_size as MenuContent["media_size"],media_mode:menu.media_mode as MenuContent["media_mode"],media_position:menu.media_position as MenuContent["media_position"]}} />)}
 
       <section id="presentes" className="mx-auto max-w-6xl px-6 py-24">
         <div className="text-center">
@@ -167,6 +168,8 @@ function Index() {
         </div>
       </section>
 
+      <RsvpSection />
+
       <section id="mural" className="bg-secondary/50 px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <div className="text-center"><p className="eyebrow">Mural de recados</p><h2 className="mt-3 text-4xl">Palavras de carinho</h2></div>
@@ -180,8 +183,6 @@ function Index() {
           </div>
         </div>
       </section>
-
-      {menus.map(menu => <section id={`menu-${menu.id}`} key={menu.id} className="scroll-mt-8 border-t px-6 py-20"><div className={`mx-auto grid max-w-5xl items-center gap-10 ${menu.image_url ? "md:grid-cols-2" : ""}`}>{menu.image_url && <img src={menu.image_url} alt={menu.title} loading="lazy" className="aspect-[4/3] w-full rounded-sm object-cover" />}<div><h2 className="break-words text-4xl">{menu.title}</h2><p className="mt-6 whitespace-pre-line break-words leading-relaxed text-muted-foreground">{menu.content}</p>{safeExternalUrl(menu.link_url) && menu.link_label && <Button asChild variant="outline" className="mt-6 h-auto whitespace-normal py-2"><a href={safeExternalUrl(menu.link_url)} target="_blank" rel="noopener noreferrer">{menu.link_label}<ExternalLink className="h-4 w-4 shrink-0" /></a></Button>}</div></div></section>)}
 
       <footer className="px-6 py-12 text-center text-sm text-muted-foreground">
         <Heart className="mx-auto mb-3 h-5 w-5 text-terracotta" />

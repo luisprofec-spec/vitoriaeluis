@@ -1,0 +1,15 @@
+import { ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import type { MenuContent } from "@/lib/menu-layout";
+import { safeExternalUrl } from "@/lib/wedding-rules";
+
+export function MenuContentView({ menu }: { menu: MenuContent }) {
+  const imageClass = menu.media_size === "small" ? "max-h-48" : menu.media_size === "large" ? "max-h-[32rem]" : "max-h-80";
+  const text = <div className="min-w-0"><h2 className="break-words text-3xl sm:text-4xl">{menu.title}</h2><p className="mt-5 whitespace-pre-line break-words leading-relaxed text-muted-foreground">{menu.content}</p>{safeExternalUrl(menu.link_url) && menu.link_label && <Button asChild variant="outline" className="mt-5 h-auto whitespace-normal py-2"><a href={safeExternalUrl(menu.link_url)} target="_blank" rel="noopener noreferrer">{menu.link_label}<ExternalLink className="h-4 w-4 shrink-0" /></a></Button>}</div>;
+  const photos = menu.images.map((image,i) => <figure key={`${image.url}-${i}`} className="min-w-0"><div className="relative">{image.link_url ? <a href={safeExternalUrl(image.link_url)} target="_blank" rel="noopener noreferrer" className="group block cursor-pointer overflow-hidden rounded-sm" aria-label={image.caption || `${menu.title}: foto ${i+1}`}><img src={image.url} alt={image.caption || `${menu.title}: foto ${i+1}`} loading="lazy" className={`aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${imageClass}`} /><span className="absolute bottom-2 right-2 rounded bg-background/90 p-1 text-foreground"><ExternalLink className="h-4 w-4" /></span></a> : <img src={image.url} alt={image.caption || `${menu.title}: foto ${i+1}`} loading="lazy" className={`aspect-[4/3] w-full rounded-sm object-cover ${imageClass}`} />}</div>{image.caption && <figcaption className="mt-2 break-words text-sm text-muted-foreground">{image.caption}</figcaption>}</figure>);
+  const media = menu.media_type === "photos" && photos.length > 0 ? <div className="min-w-0">{menu.media_mode === "carousel" ? <Carousel opts={{loop:photos.length>1}} className="mx-9"><CarouselContent>{photos.map((photo,i) => <CarouselItem key={i}>{photo}</CarouselItem>)}</CarouselContent>{photos.length>1 && <><CarouselPrevious /><CarouselNext /></>}</Carousel> : <div className={`grid gap-4 ${photos.length > 1 ? "sm:grid-cols-2" : ""} ${photos.length > 2 && menu.media_size === "small" ? "lg:grid-cols-3" : ""}`}>{photos}</div>}</div> : null;
+  const side = menu.media_position === "left" || menu.media_position === "right";
+  return <div className={`grid items-center gap-8 ${side && media ? "md:grid-cols-2" : ""}`}>{menu.media_position === "below" || menu.media_position === "right" ? <>{text}{media}</> : <>{media}{text}</>}</div>;
+}
+export function MenuSection({ menu, id }: { menu: MenuContent; id: string }) { return <section id={`menu-${id}`} className="scroll-mt-8 border-t px-6 py-20"><div className="mx-auto max-w-5xl"><MenuContentView menu={menu} /></div></section>; }

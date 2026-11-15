@@ -66,10 +66,12 @@ Crie uma aplicação web moderna, elegante e responsiva para site de casamento, 
 ```
 
 ## Architecture
-- Load settings via a public server function and route loader; persisted identity must precede rendering and metadata.
-- Keep guest, menu and payment managers in dashboard tabs; flows stay modular.
-- Restrict RSVP to normalized full-name RPCs with database companion validation; guest lists remain private.
-- Register paid gifts atomically with catalog prices and row locks; derive availability from pending/confirmed contributions so cancellations release gifts.
-- Store proofs privately with admin-only short-lived links; financial documents must not be public.
-- Claim invites only for verified matching emails via protected user_roles; shared access cannot rely on client privileges.
-- Extend existing schemas additively with explicit grants; deployed data stays compatible.
+- Load settings via a public server function and loader; identity precedes rendering.
+- Share MenuContentView between public menus and previews; layouts stay identical.
+- Use normalized-name RSVP RPCs with database companion limits; lists stay private.
+- Atomically register paid gifts with catalog prices and row locks; cancelled contributions release gifts.
+- Keep proofs private with short-lived admin links; protect financial documents.
+- Claim verified-email invites through user_roles and protect principal records with triggers; retain accounts.
+- Use additive schemas and explicit grants; preserve deployed data.
+- Parse guest files locally with SheetJS; do not upload files.
+- Create Mercado Pago preferences server-side at catalog prices; without a token use the configured link.
