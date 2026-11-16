@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Eye, EyeOff, Gift, LogOut, MessageSquare, Target, Wallet } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Gift, LogOut, MessageSquare, Target, UserCircle, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -45,19 +45,30 @@ function Admin() {
       <p>Esta conta não tem acesso ao painel dos noivos.</p><Button variant="outline" onClick={signOut}>Sair</Button>
     </div>
   );
-  return <Dashboard onSignOut={signOut} />;
+  return <Dashboard onSignOut={signOut} user={user} />;
 }
 
-function Dashboard({ onSignOut }: { onSignOut: () => void }) {
+type ConnectedUser = { id: string; email?: string };
+function Dashboard({ onSignOut, user }: { onSignOut: () => void; user: ConnectedUser }) {
   const query = useSettingsQuery();
   if (query.isPending) return <WeddingLoading />;
   if (query.isError) return <div className="p-10 text-center"><p>Não foi possível carregar as configurações.</p><Button className="mt-4" onClick={() => query.refetch()}>Tentar novamente</Button></div>;
-  return <ReadyDashboard onSignOut={onSignOut} settings={query.data} />;
+  return <ReadyDashboard onSignOut={onSignOut} settings={query.data} user={user} />;
 }
 
-function ReadyDashboard({ onSignOut, settings }: { onSignOut: () => void; settings: Settings }) {
+function ReadyDashboard({ onSignOut, settings, user }: { onSignOut: () => void; settings: Settings; user: ConnectedUser }) {
   const qc = useQueryClient();
   const messages = useMessages();
+  const accountQuery = useQuery({
+    queryKey: ["connected-account", user.id],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("panel_admins").select("display_name,email,role,user_id").order("created_at");
+      if (error) throw error;
+      return (data ?? []).find(a => a.user_id === user.id || a.email.toLowerCase() === user.email?.toLowerCase()) ?? null;
+    },
+  });
+  const account = accountQuery.data;
+  const accountName = account?.display_name.trim() || user.email || "Conta conectada";
   const contributionQuery = useQuery({ queryKey: ["contributions"], queryFn: async () => {
     const { data, error } = await supabase.from("contributions").select("*").order("created_at", { ascending: false });
     if (error) throw error;
@@ -80,12 +91,23 @@ function ReadyDashboard({ onSignOut, settings }: { onSignOut: () => void; settin
   ];
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <div className="flex justify-between">
-          <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Ver o site</Link>
-          <Button variant="ghost" size="sm" onClick={onSignOut}><LogOut className="h-4 w-4" /> Sair</Button>
+      <header className="fixed inset-x-0 top-0 z-50 h-20 border-b bg-background/95 shadow-sm backdrop-blur">
+        <div className="mx-auto grid h-full max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
+          <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Ver o site</span></Link>
+          <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3" aria-label="Conta conectada">
+            <UserCircle className="h-7 w-7 shrink-0 text-gold" />
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Acessando como:</p>
+              <p className="truncate text-sm font-semibold sm:text-base">{accountName}</p>
+              {accountName !== user.email && <p className="truncate text-xs text-muted-foreground">{user.email}</p>}
+            </div>
+            <Badge variant={account?.role === "principal" ? "default" : "secondary"} className="hidden shrink-0 md:inline-flex">{account?.role === "principal" ? "Principal" : "Noivo(a) / Admin"}</Badge>
+          </div>
+          <Button variant="ghost" size="sm" onClick={onSignOut}><LogOut className="h-4 w-4" /><span className="hidden sm:inline">Sair</span></Button>
         </div>
-        <p className="eyebrow mt-6">Painel dos noivos</p>
+      </header>
+      <div className="mx-auto max-w-6xl px-6 pb-10 pt-28">
+        <p className="eyebrow mt-2">Painel dos noivos</p>
         <h1 className="mt-2 text-4xl">{coupleNames(settings)}</h1>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (

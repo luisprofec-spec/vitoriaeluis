@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { crc16, pixPayload, cartTotal, contactLink, submissionSchema, thankYouMessage } from "@/lib/wedding";
+import { crc16, pixPayload, cartTotal, contactLink, submissionSchema, thankYouMessage, addGiftToCart, type Gift } from "@/lib/wedding";
 
 describe("wedding rules", () => {
   it("crc16 matches CCITT-FALSE check value", () => { expect(crc16("123456789")).toBe("29B1"); });
@@ -11,6 +11,13 @@ describe("wedding rules", () => {
   });
   it("sums the cart", () => {
     expect(cartTotal([{ id: "a", title: "A", price: 180 }, { id: "b", title: "B", price: 90 }])).toBe(270);
+  });
+  it("allows different guests to choose the same gift without an availability limit", () => {
+    const gift: Gift = { id: "lua-de-mel", title: "Lua de mel", price: 270, category: "Viagem", description: "", image_url: "", sprite_index: null, sort: 1 };
+    const firstGuest = addGiftToCart([], gift);
+    const secondGuest = addGiftToCart([], gift);
+    expect(firstGuest).toEqual([{ id: "lua-de-mel", title: "Lua de mel", price: 270 }]);
+    expect(secondGuest).toEqual(firstGuest);
   });
   it("thank-you template names guest, gifts and couple", () => {
     expect(thankYouMessage("Marina", ["Jantar", "Barco"], { partner1: "Vitória", partner2: "Luis" })).toBe(

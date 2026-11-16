@@ -78,6 +78,10 @@ let cart: CartItem[] = [];
 let cartLoaded = false;
 export const cartTotal = (items: CartItem[]) => Math.round(items.reduce((s, i) => s + i.price, 0) * 100) / 100;
 function setCart(next: CartItem[]) { cart = next; localStorage.setItem(CART_KEY, JSON.stringify(cart)); cartListeners.forEach((l) => l()); }
+export function addGiftToCart(items: CartItem[], gift: Gift) {
+  if (items.some(item => item.id === gift.id)) return items;
+  return [...items, { id: gift.id, title: gift.title, price: gift.price }];
+}
 export function useCart() {
   const [items, setItems] = useState<CartItem[]>([]);
   useEffect(() => {
@@ -85,7 +89,7 @@ export function useCart() {
     setItems(cart);
     const l = () => setItems(cart); cartListeners.add(l); return () => { cartListeners.delete(l); };
   }, []);
-  const add = useCallback((g: Gift) => { if (!g.unavailable && !cart.some((i) => i.id === g.id)) setCart([...cart, { id: g.id, title: g.title, price: g.price }]); }, []);
+  const add = useCallback((g: Gift) => setCart(addGiftToCart(cart, g)), []);
   const remove = useCallback((id: string) => setCart(cart.filter((i) => i.id !== id)), []);
   const clear = useCallback(() => setCart([]), []);
   return { items, total: cartTotal(items), add, remove, clear, has: (id: string) => items.some((i) => i.id === id) };
