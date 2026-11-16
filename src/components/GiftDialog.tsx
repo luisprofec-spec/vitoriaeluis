@@ -54,7 +54,7 @@ export function CheckoutDialog({ open, onClose }: { open: boolean; onClose: () =
       clear();
       await Promise.all([qc.invalidateQueries({ queryKey: ["messages"] }), qc.invalidateQueries({ queryKey: ["gifts"] })]);
     } catch {
-      toast.error("Não foi possível registrar. Confira se os presentes ainda estão disponíveis e tente novamente.");
+      toast.error("Não foi possível registrar. Confira os dados e tente novamente.");
       void qc.invalidateQueries({ queryKey: ["gifts"] });
     } finally { setBusy(false); }
   };

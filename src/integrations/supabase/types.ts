@@ -212,6 +212,7 @@ export type Database = {
       panel_admins: {
         Row: {
           created_at: string
+          display_name: string
           email: string
           id: string
           invite_token: string
@@ -224,6 +225,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          display_name?: string
           email: string
           id?: string
           invite_token?: string
@@ -236,6 +238,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          display_name?: string
           email?: string
           id?: string
           invite_token?: string

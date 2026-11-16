@@ -50,6 +50,13 @@
       "when": 1794746023173,
       "tag": "0006_sync_revoked_panel_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794798061132,
+      "tag": "0007_unlimited_gifts_and_admin_display_names",
+      "breakpoints": true
     }
   ]
 }

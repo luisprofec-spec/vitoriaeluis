@@ -45,12 +45,11 @@ export function useSaveSettings() {
   };
 }
 
-export type Gift = { id: string; title: string; price: number; category: string; description: string; image_url: string; sprite_index: number | null; sort: number; unavailable?: boolean };
+export type Gift = { id: string; title: string; price: number; category: string; description: string; image_url: string; sprite_index: number | null; sort: number };
 export const giftsQuery = { queryKey: ["gifts"], queryFn: async (): Promise<Gift[]> => {
-  const [{ data, error }, reserved] = await Promise.all([supabase.from("gifts").select("*").order("sort").order("created_at"), supabase.rpc("unavailable_gift_ids")]);
+  const { data, error } = await supabase.from("gifts").select("*").order("sort").order("created_at");
   if (error) throw error;
-  if (reserved.error) throw reserved.error;
-  return (data ?? []).map((g) => ({ ...g, price: Number(g.price), unavailable: reserved.data?.includes(g.id) ?? false }));
+  return (data ?? []).map((g) => ({ ...g, price: Number(g.price) }));
 } };
 export function useGifts() { return useQuery(giftsQuery).data ?? []; }
 

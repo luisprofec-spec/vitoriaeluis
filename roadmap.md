@@ -18,4 +18,6 @@
 - [x] Menus com múltiplas fotos, links individuais, tamanho, disposição e prévias de conteúdo/posição
 - [x] Importação local CSV/TXT/Excel com prévia antes de salvar convidados
 - [x] Remover somente os registros temporários criados nos testes e preservar todos os dados reais
+- [ ] Identificar no cabeçalho fixo a conta conectada, com nome, e-mail e tipo de acesso
+- [ ] Disponibilidade ilimitada dos presentes e registros individuais excluíveis no painel
 - [ ] Ativar e verificar checkout automático Mercado Pago — depende de MERCADO_PAGO_ACCESS_TOKEN do titular

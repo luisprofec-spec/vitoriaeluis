@@ -9,9 +9,9 @@ export const createMercadoPagoPreference=createServerFn({method:"POST"}).inputVa
   const url=process.env["SUPABASE_URL"];const key=process.env["SUPABASE_PUBLISHABLE_KEY"];
   if(!url || !key) throw new Error("Pagamento indisponível.");
   const client=createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers);if(key.startsWith("sb_") && headers.get("Authorization")===`Bearer ${key}`)headers.delete("Authorization");headers.set("apikey",key);return fetch(input,{...init,headers});}}});
-  const [gifts,settings,reserved]=await Promise.all([client.from("gifts").select("id,title,price").in("id",data.items.map(i=>i.id)),client.from("site_settings").select("data").eq("id",1).single(),client.rpc("unavailable_gift_ids")]);
-  if(gifts.error || settings.error || reserved.error || gifts.data.length!==data.items.length)throw new Error("Confira os presentes da sacola.");
-  if(gifts.data.some(g=>reserved.data?.includes(g.id) || Number(g.price)!==data.items.find(i=>i.id===g.id)?.price))throw new Error("Um presente mudou de preço ou não está disponível.");
+  const [gifts,settings]=await Promise.all([client.from("gifts").select("id,title,price").in("id",data.items.map(i=>i.id)),client.from("site_settings").select("data").eq("id",1).single()]);
+  if(gifts.error || settings.error || gifts.data.length!==data.items.length)throw new Error("Confira os presentes da sacola.");
+  if(gifts.data.some(g=>Number(g.price)!==data.items.find(i=>i.id===g.id)?.price))throw new Error("Um presente mudou de preço.");
   const config=settings.data.data as {mercadoPagoLink?:string;boletoLink?:string};
   const fallback=safeExternalUrl(data.method==="boleto" ? config.boletoLink || config.mercadoPagoLink || DEFAULT_MERCADO_PAGO_LINK : config.mercadoPagoLink || DEFAULT_MERCADO_PAGO_LINK);
   const token=process.env["MERCADO_PAGO_ACCESS_TOKEN"];

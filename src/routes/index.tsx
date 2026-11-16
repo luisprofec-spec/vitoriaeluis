@@ -158,7 +158,7 @@ function Index() {
                 <p className="mt-1 text-sm text-muted-foreground">{g.description}</p>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-lg font-semibold">{brl(g.price)}</span>
-                  {g.unavailable ? <Button size="sm" variant="secondary" disabled>Indisponível</Button> : cart.has(g.id)
+                  {cart.has(g.id)
                     ? <Button size="sm" variant="secondary" onClick={() => setCartOpen(true)}><Check className="h-4 w-4" /> Na sacola</Button>
                     : <Button size="sm" onClick={() => cart.add(g)}><ShoppingBag className="h-4 w-4" /> Adicionar à Sacola</Button>}
                 </div>
