@@ -21,20 +21,21 @@ export type Database = {
           guest: string
           guest_id: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           method: string
           proof: string | null
           status: string
           total: number
           transaction_id: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string
           created_at?: string
           guest: string
           guest_id?: string | null
           id?: string
-          items: Json
+          items: NonNullable<Json>
           method: string
           proof?: string | null
           status?: string
@@ -47,7 +48,7 @@ export type Database = {
           guest?: string
           guest_id?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           method?: string
           proof?: string | null
           status?: string
@@ -63,7 +64,7 @@ export type Database = {
           display_order: number
           id: string
           image_url: string
-          images: Json
+          images: NonNullable<Json>
           is_active: boolean
           link_label: string
           link_url: string
@@ -73,13 +74,14 @@ export type Database = {
           media_type: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
           display_order?: number
           id?: string
           image_url?: string
-          images?: Json
+          images?: NonNullable<Json>
           is_active?: boolean
           link_label?: string
           link_url?: string
@@ -95,7 +97,7 @@ export type Database = {
           display_order?: number
           id?: string
           image_url?: string
-          images?: Json
+          images?: NonNullable<Json>
           is_active?: boolean
           link_label?: string
           link_url?: string
@@ -119,6 +121,7 @@ export type Database = {
           sprite_index: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -155,6 +158,7 @@ export type Database = {
           rsvp_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allowed_companions?: number
           confirmed_companions?: number
@@ -189,6 +193,7 @@ export type Database = {
           text: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           card_style?: string
           created_at?: string
@@ -223,6 +228,7 @@ export type Database = {
           token: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -253,17 +259,18 @@ export type Database = {
       }
       site_settings: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
@@ -275,6 +282,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -296,7 +304,7 @@ export type Database = {
         Args: { check_email: string }
         Returns: string
       }
-      claim_admin_invite: { Args: never; Returns: boolean }
+      claim_admin_invite: { Args: Record<PropertyKey, never>; Returns: boolean }
       find_guest: {
         Args: { _name: string }
         Returns: {
@@ -340,7 +348,10 @@ export type Database = {
         Returns: string
       }
       revoke_panel_admin: { Args: { _id: string }; Returns: undefined }
-      unavailable_gift_ids: { Args: never; Returns: string[] }
+      unavailable_gift_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"
