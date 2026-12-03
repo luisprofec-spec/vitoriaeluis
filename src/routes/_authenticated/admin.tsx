@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Eye, EyeOff, Gift, LogOut, MessageSquare, Target, UserCircle, Wallet } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Gift, LogOut, MessageSquare, Target, Trash2, UserCircle, Wallet } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -79,6 +80,13 @@ function ReadyDashboard({ onSignOut, settings, user }: { onSignOut: () => void; 
     await supabase.from("messages").update({ visible: !visible }).eq("id", id);
     qc.invalidateQueries({ queryKey: ["messages"] });
   };
+  const deleteMsg = async (id: string, guest: string) => {
+    if (!window.confirm(`Excluir o recado de ${guest}? Esta ação não pode ser desfeita.`)) return;
+    const { error } = await supabase.from("messages").delete().eq("id", id);
+    if (error) { toast.error("Não foi possível excluir o recado."); return; }
+    toast.success("Recado excluído.");
+    qc.invalidateQueries({ queryKey: ["messages"] });
+  };
   const total = confirmedTotal(contributions);
   const pendingRows = contributions.filter(c => isPendingPayment(c.status));
   const pending = pendingRows.reduce((s, c) => s + Number(c.total), 0);
@@ -137,6 +145,7 @@ function ReadyDashboard({ onSignOut, settings, user }: { onSignOut: () => void; 
                   <Button size="sm" variant={m.visible ? "outline" : "secondary"} onClick={() => toggleMsg(m.id, m.visible)}>
                     {m.visible ? <><Eye className="h-4 w-4" /> Exibindo no Mural</> : <><EyeOff className="h-4 w-4" /> Oculta</>}
                   </Button>
+                  <Button size="sm" variant="ghost" className="text-destructive" aria-label={`Excluir recado de ${m.guest}`} onClick={() => deleteMsg(m.id, m.guest)}><Trash2 className="h-4 w-4" /> Excluir</Button>
                 </div>
               </div>
             ))}
