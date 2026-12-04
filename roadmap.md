@@ -21,3 +21,11 @@
 - [x] Identificar no cabeçalho fixo a conta conectada, com nome, e-mail e tipo de acesso
 - [x] Disponibilidade ilimitada dos presentes e registros individuais excluíveis no painel
 - [ ] Ativar e verificar checkout automático Mercado Pago — depende de MERCADO_PAGO_ACCESS_TOKEN do titular
+## Evolução completa (brief dez/2026)
+- [x] Etapa 2: nova paleta e tipografia
+- [ ] Etapa 3: seções Nossa História (linha do tempo), Detalhes com mapa, FAQ
+- [ ] Etapa 4: editor de seções (arrastar, ocultar) com pré-visualização, rascunho e publicação
+- [ ] Etapa 5: RSVP por nome/telefone com convites familiares e confirmação individual
+- [ ] Etapa 6: Mercado Pago com confirmação automática por webhook — depende do token e da assinatura do webhook
+- [ ] Etapa 7: painel com indicadores; Etapa 8: testes
+- [ ] Decidir: presente único vs ilimitado; mural com aprovação prévia

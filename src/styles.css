@@ -30,8 +30,8 @@
  */
 
 @theme inline {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-gold: var(--gold);
   --color-terracotta: var(--terracotta);
   --color-success: var(--success);
@@ -79,27 +79,27 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.985 0.002 75);
-  --foreground: oklch(0.216 0.006 56);
+  --background: oklch(0.968 0.007 80);
+  --foreground: oklch(0.395 0.025 60);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.216 0.006 56);
+  --card-foreground: oklch(0.395 0.025 60);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.216 0.006 56);
-  --primary: oklch(0.6 0.13 42);
-  --primary-foreground: oklch(0.99 0.005 75);
-  --secondary: oklch(0.95 0.02 80);
-  --secondary-foreground: oklch(0.3 0.02 60);
-  --muted: oklch(0.96 0.006 75);
-  --muted-foreground: oklch(0.47 0.01 60);
-  --accent: oklch(0.93 0.03 80);
-  --accent-foreground: oklch(0.3 0.03 60);
+  --popover-foreground: oklch(0.395 0.025 60);
+  --primary: oklch(0.395 0.025 60);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.902 0.025 80);
+  --secondary-foreground: oklch(0.395 0.025 60);
+  --muted: oklch(0.935 0.015 80);
+  --muted-foreground: oklch(0.5 0.03 65);
+  --accent: oklch(0.902 0.025 80);
+  --accent-foreground: oklch(0.395 0.025 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.923 0.006 75);
-  --input: oklch(0.923 0.006 75);
-  --ring: oklch(0.74 0.06 75);
-  --gold: oklch(0.74 0.06 75);
-  --terracotta: oklch(0.66 0.13 42);
+  --border: oklch(0.88 0.03 78);
+  --input: oklch(0.86 0.035 78);
+  --ring: oklch(0.57 0.035 65);
+  --gold: oklch(0.57 0.035 65);
+  --terracotta: oklch(0.57 0.035 65);
   --success: oklch(0.6 0.12 155);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -165,7 +165,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { font-family: var(--font-sans); }
-  h1, h2, h3, h4 { font-family: var(--font-serif); }
+  h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; letter-spacing: 0.01em; }
 }
 
 @utility eyebrow {
