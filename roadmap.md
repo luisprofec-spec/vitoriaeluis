@@ -29,3 +29,8 @@
 - [ ] Etapa 6: Mercado Pago com confirmação automática por webhook — depende do token e da assinatura do webhook
 - [ ] Etapa 7: painel com indicadores; Etapa 8: testes
 - [x] Decisões: todos os presentes ilimitados; recados aparecem imediatamente, com ocultação/exclusão posterior
+
+## Pedido atual: Pix e cartão com valor automático
+- [ ] Retirar boleto e links genéricos do checkout e das configurações
+- [ ] Gerar checkout de cartão com preços do catálogo e sem entrada manual do valor
+- [ ] Verificar testes e fluxo do convidado; conexão Mercado Pago necessária para cobrança real
