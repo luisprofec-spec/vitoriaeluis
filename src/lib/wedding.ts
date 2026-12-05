@@ -4,8 +4,9 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { getWeddingSettings } from "@/lib/settings.functions";
 import { DEFAULT_MERCADO_PAGO_LINK } from "@/lib/payments";
+import type { FaqEntry, StoryMoment, VenueDetails } from "@/lib/wedding-content";
 
-export type Venue = { time: string; place: string; address: string };
+export type Venue = { time: string; place: string; address: string } & VenueDetails;
 export type Settings = {
   partner1: string; partner2: string; tagline: string; story: string;
   heroImage: string; storyImage: string; gallery: string[];
@@ -14,6 +15,7 @@ export type Settings = {
   heroImages: string[];
   musicEnabled: boolean; musicTitle: string; musicUrl: string; musicLoop: boolean;
   mercadoPagoLink: string; bankDetails: string;
+  storyTitle: string; timeline: StoryMoment[]; faq: FaqEntry[];
 };
 export const DEFAULT_SETTINGS: Settings = {
   partner1: "", partner2: "", tagline: "", story: "",
@@ -22,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heroImages: [], musicEnabled: false, musicTitle: "", musicUrl: "", musicLoop: true,
   pixType: "E-mail", pixKey: "", pixCity: "", whatsapp: "", cardLink: "", boletoLink: "", goal: 0,
   mercadoPagoLink: DEFAULT_MERCADO_PAGO_LINK, bankDetails: "",
+  storyTitle: "Como tudo começou", timeline: [], faq: [],
 };
 export const PIX_TYPES = ["E-mail", "CPF", "CNPJ", "Telefone", "Chave aleatória"];
 export const coupleNames = (s: Pick<Settings, "partner1" | "partner2">) => [s.partner1, s.partner2].filter(Boolean).join(" & ");

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, Check, Clock, Heart, MapPin, ShoppingBag, Menu } from "lucide-react";
+import { Check, Heart, ShoppingBag, Menu } from "lucide-react";
 import couple from "@/assets/couple.jpg";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,6 +13,8 @@ import { CartSheet } from "@/components/CartSheet";
 import { Postcard } from "@/components/Postcard";
 import { RsvpSection } from "@/components/RsvpSection";
 import { WeddingLoading } from "@/components/WeddingLoading";
+import { StoryTimeline, WeddingDetails, WeddingFaq } from "@/components/WeddingContent";
+import { publishedFaq } from "@/lib/wedding-content";
 import { useInfoMenus } from "@/lib/guest-data";
 import { MenuSection } from "@/components/MenuSection";
 import { normalizeMenuImages, type MenuContent } from "@/lib/menu-layout";
@@ -71,7 +73,7 @@ function Index() {
   useEffect(() => { if (!api || heroes.length < 2) return; const t = setInterval(() => api.scrollNext(), 5000); return () => clearInterval(t); }, [api, heroes.length]);
   const storyImg = st.storyImage || couple;
   useEffect(() => { document.title = `${names} · Nosso Casamento`; }, [names]);
-  const nav = [["#historia", "Nossa História"], ["#evento", "Onde e Quando"], ["#presenca", "Confirmar Presença"], ["#presentes", "Lista de Presentes"], ["#mural", "Mural de Recados"], ...menus.map(menu => [`#menu-${menu.id}`, menu.title])];
+  const nav = [["#historia", "Nossa História"], ["#evento", "Onde e Quando"], ["#presenca", "Confirmar Presença"], ["#presentes", "Lista de Presentes"], ...(publishedFaq(st.faq).length ? [["#perguntas", "Perguntas frequentes"]] : []), ["#mural", "Mural de Recados"], ...menus.map(menu => [`#menu-${menu.id}`, menu.title])];
 
   return (
     <div className="min-h-screen bg-background">
@@ -104,11 +106,12 @@ function Index() {
         <img src={storyImg} alt="O casal" loading="lazy" width={1600} height={1008} className="aspect-[4/5] w-full rounded-sm object-cover object-[60%]" />
         <div>
           <p className="eyebrow">Nossa história</p>
-          <h2 className="mt-3 text-4xl">Como tudo começou</h2>
+          <h2 className="mt-3 break-words text-4xl">{st.storyTitle}</h2>
           <p className="mt-6 whitespace-pre-line leading-relaxed text-muted-foreground">{st.story}</p>
           <p className="mt-4 font-serif text-xl italic text-terracotta">— {names}</p>
         </div>
       </section>
+      <StoryTimeline moments={st.timeline} />
       {st.gallery.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 pb-24">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -117,25 +120,7 @@ function Index() {
         </section>
       )}
 
-      <section id="evento" className="bg-secondary/50 px-6 py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="eyebrow">Onde e quando</p>
-          <h2 className="mt-3 text-4xl">O grande dia</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {[{ t: "Cerimônia", h: st.ceremony.time, p: st.ceremony.place, a: st.ceremony.address }, { t: "Recepção", h: st.reception.time, p: st.reception.place, a: st.reception.address }].map((e) => (
-              <Card key={e.t} className="p-8 text-left">
-                <h3 className="text-2xl">{e.t}</h3>
-                <div className="mt-5 space-y-2 text-sm text-muted-foreground">
-                  <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> <span className="first-letter:uppercase">{fmtLongDate(st.date)}</span></p>
-                  <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-gold" /> {e.h}</p>
-                  <p className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-gold" /><span><span className="text-foreground">{e.p}</span><br />{e.a}</span></p>
-                </div>
-                <Button asChild variant="outline" className="mt-6"><a href={`https://maps.google.com/?q=${encodeURIComponent(e.p + " " + e.a)}`} target="_blank" rel="noreferrer">Ver no Google Maps</a></Button>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <WeddingDetails settings={st} />
 
       {menus.map(menu => <MenuSection key={menu.id} id={menu.id} menu={{...menu,images:normalizeMenuImages(menu.images,menu.image_url),media_type:menu.media_type as MenuContent["media_type"],media_size:menu.media_size as MenuContent["media_size"],media_mode:menu.media_mode as MenuContent["media_mode"],media_position:menu.media_position as MenuContent["media_position"]}} />)}
 
@@ -169,6 +154,7 @@ function Index() {
       </section>
 
       <RsvpSection />
+      <WeddingFaq entries={st.faq} />
 
       <section id="mural" className="bg-secondary/50 px-6 py-24">
         <div className="mx-auto max-w-6xl">

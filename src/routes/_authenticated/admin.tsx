@@ -16,6 +16,7 @@ import { GuestsManager } from "@/components/admin/GuestsManager";
 import { MenusManager } from "@/components/admin/MenusManager";
 import { PaymentsManager } from "@/components/admin/PaymentsManager";
 import { WeddingLoading } from "@/components/WeddingLoading";
+import { WeddingContentForm } from "@/components/admin/WeddingContentForm";
 import { confirmedTotal, isPendingPayment } from "@/lib/wedding-rules";
 import { brl, coupleNames, fmtDate, useMessages, useSettingsQuery, type Settings, type Contribution } from "@/lib/wedding";
 
@@ -132,6 +133,7 @@ function ReadyDashboard({ onSignOut, settings, user }: { onSignOut: () => void; 
             <TabsTrigger value="presentes">Presentes{pendingRows.length > 0 && <Badge variant="secondary" className="ml-1">{pendingRows.length}</Badge>}</TabsTrigger><TabsTrigger value="mensagens">Mensagens</TabsTrigger><TabsTrigger value="catalogo">Gerenciar Presentes</TabsTrigger>
             <TabsTrigger value="identidade">Identidade do Casal & Fotos</TabsTrigger><TabsTrigger value="config">Configurações</TabsTrigger>
             <TabsTrigger value="convidados">Lista de Convidados</TabsTrigger><TabsTrigger value="menus">Menus Informativos</TabsTrigger>
+             <TabsTrigger value="conteudo">História, Detalhes & FAQ</TabsTrigger>
           </TabsList>
           <TabsContent value="presentes">
             {contributionQuery.isError ? <p role="alert" className="text-destructive">Não foi possível carregar os pagamentos.</p> : contributionQuery.isPending ? <p className="py-8 text-center text-muted-foreground">Carregando pagamentos…</p> : <PaymentsManager contributions={contributions} settings={settings} />}
@@ -155,6 +157,7 @@ function ReadyDashboard({ onSignOut, settings, user }: { onSignOut: () => void; 
           <TabsContent value="config"><SettingsForm settings={settings} /></TabsContent>
           <TabsContent value="convidados"><GuestsManager /></TabsContent>
           <TabsContent value="menus"><MenusManager /></TabsContent>
+           <TabsContent value="conteudo"><WeddingContentForm settings={settings} /></TabsContent>
         </Tabs>
       </div>
     </div>
