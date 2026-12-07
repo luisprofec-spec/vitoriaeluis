@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { crc16, pixPayload, cartTotal, contactLink, submissionSchema, thankYouMessage, addGiftToCart, type Gift } from "@/lib/wedding";
 
 describe("wedding rules", () => {
+  it("rejects new gift confirmations paid by boleto", () => {
+    expect(submissionSchema.safeParse({ id: "71b5938f-e4bd-4845-b419-a4e0fedd7156", paid: true, guest: "Visitante", cardStyle: "floral", method: "Boleto", items: [{ id: "gift", title: "Presente", price: 1000 }] }).success).toBe(false);
+  });
   it("crc16 matches CCITT-FALSE check value", () => { expect(crc16("123456789")).toBe("29B1"); });
   it("pix code carries the cart amount and key", () => {
     const c = pixPayload({ key: "noivos@email.com", type: "E-mail", name: "Vitória & Luis", city: "São Paulo", amount: 270 });

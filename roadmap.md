@@ -20,17 +20,18 @@
 - [x] Remover somente os registros temporários criados nos testes e preservar todos os dados reais
 - [x] Identificar no cabeçalho fixo a conta conectada, com nome, e-mail e tipo de acesso
 - [x] Disponibilidade ilimitada dos presentes e registros individuais excluíveis no painel
-- [ ] Ativar e verificar checkout automático Mercado Pago — depende de MERCADO_PAGO_ACCESS_TOKEN do titular
+- [ ] Verificar cobrança real Mercado Pago — conexão atual é conta de testes; depende da conta de produção do titular
 ## Evolução completa (brief dez/2026)
 - [x] Etapa 2: nova paleta e tipografia
 - [x] Etapa 3: seções Nossa História (linha do tempo), Detalhes com mapa, FAQ — editáveis no painel, sem informações inventadas
 - [ ] Etapa 4: editor de seções (arrastar, ocultar) com pré-visualização, rascunho e publicação
 - [ ] Etapa 5: RSVP por nome/telefone com convites familiares e confirmação individual
-- [ ] Etapa 6: Mercado Pago com confirmação automática por webhook — depende do token e da assinatura do webhook
+- [ ] Etapa 6: Mercado Pago com confirmação automática por webhook — etapa separada; conexão atual é de testes
 - [ ] Etapa 7: painel com indicadores; Etapa 8: testes
 - [x] Decisões: todos os presentes ilimitados; recados aparecem imediatamente, com ocultação/exclusão posterior
 
 ## Pedido atual: Pix e cartão com valor automático
-- [ ] Retirar boleto e links genéricos do checkout e das configurações
-- [ ] Gerar checkout de cartão com preços do catálogo e sem entrada manual do valor
-- [ ] Verificar testes e fluxo do convidado; conexão Mercado Pago necessária para cobrança real
+- [x] Retirar boleto e links genéricos do checkout e das configurações
+- [x] Gerar checkout de cartão com preços do catálogo e sem entrada manual do valor
+- [x] Verificar testes de R$ 1000, sacola e opções do convidado sem criar cobrança
+- [ ] Verificar pagamento no Mercado Pago — titular deve testar; conta conectada é de testes, não recebe valores reais

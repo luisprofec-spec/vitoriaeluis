@@ -74,4 +74,4 @@ Crie uma aplicação web moderna, elegante e responsiva para site de casamento, 
 - Claim verified-email invites through user_roles and protect principal records with triggers; retain accounts.
 - Use additive schemas and explicit grants; preserve deployed data.
 - Parse guest files locally with SheetJS; do not upload files.
-- Create Mercado Pago preferences server-side at catalog prices; without a token use the configured link.
+- Create card preferences via gateway at catalog prices; fail closed, never use generic links; retain legacy credentials.

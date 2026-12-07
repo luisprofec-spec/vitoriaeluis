@@ -1,7 +1,7 @@
 import { describe,it,expect } from "vitest";
 import { parseGuestText,parseGuestRows } from "@/lib/guest-import";
 import { normalizeMenuImages,menuPageOrder } from "@/lib/menu-layout";
-import { buildPreferenceItems,DEFAULT_MERCADO_PAGO_LINK,preferenceInputSchema } from "@/lib/payments";
+import { buildPreferenceItems,buildCardPreference,preferenceInputSchema } from "@/lib/payments";
 
 describe("Local guest import",()=>{
  it("accepts comma and semicolon files with companions",()=>{expect(parseGuestText("Maria Souza, 2\nJoão Silva; 1").map(g=>[g.full_name,g.allowed_companions])).toEqual([["Maria Souza",2],["João Silva",1]]);});
@@ -14,6 +14,9 @@ describe("Menu media and placement",()=>{
 });
 describe("Mercado Pago exact amounts",()=>{
  it("uses exact gift title and unit_price with quantity one",()=>{expect(buildPreferenceItems([{id:"gift",title:"Jantar Romântico",price:270}])).toEqual([{id:"gift",title:"Jantar Romântico",quantity:1,currency_id:"BRL",unit_price:270}]);});
- it("uses the requested default payment URL",()=>{expect(DEFAULT_MERCADO_PAGO_LINK).toBe("https://link.mercadopago.com.br/kaquesstore");});
+ it("sets the requested R$ 1000 amount without buyer input",()=>{expect(buildCardPreference([{id:"gift",title:"Presente",price:1000}]).items).toEqual([{id:"gift",title:"Presente",quantity:1,currency_id:"BRL",unit_price:1000}]);});
+ it("excludes boleto from card checkout",()=>{expect(buildCardPreference([{id:"gift",title:"Presente",price:1000}]).payment_methods.excluded_payment_types).toContainEqual({id:"ticket"});});
+ it("rejects boleto checkout requests",()=>{expect(preferenceInputSchema.safeParse({items:[{id:"00000000-0000-4000-8000-000000000001",price:1000}],method:"boleto"}).success).toBe(false);});
+ it("sums all catalog items in a single preference",()=>{const result=buildCardPreference([{id:"a",title:"A",price:1000},{id:"b",title:"B",price:250.5}]);expect(result.items.reduce((sum,item)=>sum+item.unit_price*item.quantity,0)).toBe(1250.5);});
  it("rejects duplicate gifts before creating a checkout",()=>{const item={id:"00000000-0000-4000-8000-000000000001",price:270};expect(preferenceInputSchema.safeParse({items:[item,item],method:"card"}).success).toBe(false);});
 });

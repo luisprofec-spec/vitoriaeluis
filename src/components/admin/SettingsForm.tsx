@@ -30,11 +30,9 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           <F label="Cidade (para o Pix)"><Input maxLength={15} value={s.pixCity} onChange={(e) => setS({ ...s, pixCity: e.target.value })} /></F>
         </div>
       </section>
-      <section className="space-y-4"><h3 className="text-xl">Contato e links de pagamento</h3>
-        <div className="grid gap-4 md:grid-cols-3">
+      <section className="space-y-4"><h3 className="text-xl">Contato e arrecadação</h3>
+        <div className="grid gap-4">
           <F label="WhatsApp dos noivos (com DDD)"><Input value={s.whatsapp} onChange={(e) => setS({ ...s, whatsapp: e.target.value })} /></F>
-          <F label="Link de cartão de crédito"><Input placeholder="https://" value={s.cardLink} onChange={(e) => setS({ ...s, cardLink: e.target.value })} /></F>
-          <F label="Link de boleto"><Input placeholder="https://" value={s.boletoLink} onChange={(e) => setS({ ...s, boletoLink: e.target.value })} /></F>
         </div>
         <F label="Meta de arrecadação (R$)"><Input type="number" className="max-w-xs" value={s.goal} onChange={(e) => setS({ ...s, goal: Number(e.target.value) || 0 })} /></F>
       </section>
@@ -48,7 +46,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           </div>
         ))}
       </section>
-      <section className="space-y-4"><h3 className="text-xl">Mercado Pago e Boleto Bancário</h3><p className="text-sm text-muted-foreground">{payment.data?.automatic ? "Checkout automático ativo" : "Pagamento por link · valor exato disponível para copiar"}</p><F label="Link Mercado Pago"><Input aria-label="Link Mercado Pago" type="url" value={s.mercadoPagoLink} onChange={e=>setS({...s,mercadoPagoLink:e.target.value})}/></F><F label="Dados bancários / Nubank (opcional)"><Textarea aria-label="Dados bancários / Nubank" rows={3} value={s.bankDetails} onChange={e=>setS({...s,bankDetails:e.target.value})}/></F></section>
+      <section className="space-y-4"><h3 className="text-xl">Cartão de crédito · Mercado Pago</h3><p className="text-sm text-muted-foreground">{payment.isPending ? "Verificando conexão…" : payment.data?.isTest ? "Conta de testes · conecte uma conta de produção para receber pagamentos reais" : payment.data?.automatic ? "Cartão conectado · cobrança com o valor exato da sacola" : "Cartão indisponível · conecte a conta Mercado Pago"}</p><F label="Dados bancários / Nubank (opcional)"><Textarea aria-label="Dados bancários / Nubank" rows={3} value={s.bankDetails} onChange={e=>setS({...s,bankDetails:e.target.value})}/></F></section>
       <section className="space-y-4"><h3 className="text-xl">Trilha Sonora dos Noivos</h3>
         <div className="flex items-center gap-3"><Switch id="me" checked={s.musicEnabled} onCheckedChange={(v) => setS({ ...s, musicEnabled: v })} /><Label htmlFor="me">Ativar Música de Fundo</Label></div>
         <div className="grid gap-4 md:grid-cols-2">

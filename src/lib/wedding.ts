@@ -3,7 +3,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { getWeddingSettings } from "@/lib/settings.functions";
-import { DEFAULT_MERCADO_PAGO_LINK } from "@/lib/payments";
 import type { FaqEntry, StoryMoment, VenueDetails } from "@/lib/wedding-content";
 
 export type Venue = { time: string; place: string; address: string } & VenueDetails;
@@ -23,7 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ceremony: { time: "", place: "", address: "" }, reception: { time: "", place: "", address: "" },
   heroImages: [], musicEnabled: false, musicTitle: "", musicUrl: "", musicLoop: true,
   pixType: "E-mail", pixKey: "", pixCity: "", whatsapp: "", cardLink: "", boletoLink: "", goal: 0,
-  mercadoPagoLink: DEFAULT_MERCADO_PAGO_LINK, bankDetails: "",
+  mercadoPagoLink: "", bankDetails: "",
   storyTitle: "Como tudo começou", timeline: [], faq: [],
 };
 export const PIX_TYPES = ["E-mail", "CPF", "CNPJ", "Telefone", "Chave aleatória"];
@@ -61,7 +60,7 @@ export const CARD_STYLES: { id: CardStyle; label: string }[] = [
   { id: "floral", label: "Floral" }, { id: "honeymoon", label: "Lua de Mel" },
   { id: "minimal", label: "Romântico Minimalista" }, { id: "party", label: "Brinde/Festa" },
 ];
-export type PaymentMethod = "Pix" | "Cartão" | "Boleto";
+export type PaymentMethod = "Pix" | "Cartão";
 export type CartItem = { id: string; title: string; price: number };
 export type Contribution = { id: string; created_at: string; guest: string; contact: string; items: CartItem[]; total: number; method: PaymentMethod; status: "Pendente" | "Confirmado" | "pending_confirmation" | "confirmed" | "cancelled"; proof: string | null; transaction_id: string | null };
 export type Message = { id: string; created_at: string; guest: string; text: string; card_style: CardStyle; gifts: string | null; visible: boolean };
@@ -104,7 +103,7 @@ export const submissionSchema = z.object({
   contact: z.string().trim().max(160).default(""),
   text: z.string().trim().max(1000).default(""),
   cardStyle: z.enum(["floral", "honeymoon", "minimal", "party"]),
-  method: z.enum(["Pix", "Cartão", "Boleto"]),
+  method: z.enum(["Pix", "Cartão"]),
   items: z.array(z.object({ id: z.string(), title: z.string(), price: z.number().positive() })).min(1, "Sacola vazia"),
   paid: z.literal(true),
   proof: z.string().nullable().optional(),
