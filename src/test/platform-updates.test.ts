@@ -19,4 +19,5 @@ describe("Mercado Pago exact amounts",()=>{
  it("rejects boleto checkout requests",()=>{expect(preferenceInputSchema.safeParse({items:[{id:"00000000-0000-4000-8000-000000000001",price:1000}],method:"boleto"}).success).toBe(false);});
  it("sums all catalog items in a single preference",()=>{const result=buildCardPreference([{id:"a",title:"A",price:1000},{id:"b",title:"B",price:250.5}]);expect(result.items.reduce((sum,item)=>sum+item.unit_price*item.quantity,0)).toBe(1250.5);});
  it("rejects duplicate gifts before creating a checkout",()=>{const item={id:"00000000-0000-4000-8000-000000000001",price:270};expect(preferenceInputSchema.safeParse({items:[item,item],method:"card"}).success).toBe(false);});
+ it("never excludes account_money, which Mercado Pago rejects",()=>{const excluded=buildCardPreference([{id:"gift",title:"Presente",price:1000}]).payment_methods.excluded_payment_types;expect(excluded).not.toContainEqual({id:"account_money"});expect(excluded).toEqual(expect.arrayContaining([{id:"ticket"},{id:"bank_transfer"},{id:"atm"},{id:"debit_card"},{id:"prepaid_card"}]));});
 });

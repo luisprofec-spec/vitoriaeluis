@@ -4,6 +4,6 @@ export function buildPreferenceItems(gifts:{id:string;title:string;price:number}
 export function buildCardPreference(gifts:{id:string;title:string;price:number}[]) {
   return {
     items: buildPreferenceItems(gifts),
-    payment_methods: { excluded_payment_types: ["ticket", "bank_transfer", "atm", "debit_card", "prepaid_card", "account_money"].map(id => ({ id })) },
+    payment_methods: { excluded_payment_types: ["ticket", "bank_transfer", "atm", "debit_card", "prepaid_card"].map(id => ({ id })) },
   };
 }
