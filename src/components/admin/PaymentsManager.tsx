@@ -71,7 +71,7 @@ export function PaymentsManager({ contributions, settings }: { contributions: Co
                   {c.transaction_id && <p className="mt-1 max-w-36 break-all text-xs text-muted-foreground">{c.transaction_id}</p>}
                   {c.proof && <Button size="sm" variant="outline" className="mt-2" onClick={() => c.proof && proof(c.proof)}><FileCheck className="h-4 w-4" />Comprovante</Button>}
                 </TableCell>
-                <TableCell><Badge variant={isConfirmedPayment(c.status) ? "default" : "secondary"}>{isConfirmedPayment(c.status) ? "Confirmado" : isPendingPayment(c.status) ? "Aguardando Confirmação" : "Cancelado"}</Badge></TableCell>
+                <TableCell><Badge variant={isConfirmedPayment(c.status) ? "default" : "secondary"}>{isConfirmedPayment(c.status) ? "Confirmado" : isPendingPayment(c.status) ? "Aguardando Confirmação" : c.status === "awaiting_payment" ? "Cartão: aguardando pagamento" : "Cancelado"}</Badge></TableCell>
                 <TableCell>
                   <div className="flex min-w-52 flex-col items-end gap-2">
                     {isPendingPayment(c.status) && <>

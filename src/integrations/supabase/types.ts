@@ -16,13 +16,16 @@ export type Database = {
     Tables: {
       contributions: {
         Row: {
+          card_style: string
           contact: string
           created_at: string
           guest: string
           guest_id: string | null
           id: string
           items: NonNullable<Json>
+          message_text: string
           method: string
+          mp_payment_id: string | null
           proof: string | null
           status: string
           total: number
@@ -30,26 +33,32 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          card_style?: string
           contact?: string
           created_at?: string
           guest: string
           guest_id?: string | null
           id?: string
           items: NonNullable<Json>
+          message_text?: string
           method: string
+          mp_payment_id?: string | null
           proof?: string | null
           status?: string
           total: number
           transaction_id?: string | null
         }
         Update: {
+          card_style?: string
           contact?: string
           created_at?: string
           guest?: string
           guest_id?: string | null
           id?: string
           items?: NonNullable<Json>
+          message_text?: string
           method?: string
+          mp_payment_id?: string | null
           proof?: string | null
           status?: string
           total?: number

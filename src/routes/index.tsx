@@ -10,6 +10,7 @@ import { MusicPlayer } from "@/components/MusicPlayer";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { CheckoutDialog } from "@/components/GiftDialog";
 import { CartSheet } from "@/components/CartSheet";
+import { PaymentReturn } from "@/components/PaymentReturn";
 import { Postcard } from "@/components/Postcard";
 import { RsvpSection } from "@/components/RsvpSection";
 import { WeddingLoading } from "@/components/WeddingLoading";
@@ -179,6 +180,7 @@ function Index() {
       <div className="fixed right-5 top-5 z-40"><CartSheet open={cartOpen} onOpenChange={setCartOpen} onCheckout={() => { setCartOpen(false); setCheckout(true); }} /></div>
       <MusicPlayer />
       <CheckoutDialog open={checkout} onClose={() => setCheckout(false)} />
+      <PaymentReturn />
     </div>
   );
 }

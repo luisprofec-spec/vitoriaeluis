@@ -62,7 +62,7 @@ export const CARD_STYLES: { id: CardStyle; label: string }[] = [
 ];
 export type PaymentMethod = "Pix" | "Cartão";
 export type CartItem = { id: string; title: string; price: number };
-export type Contribution = { id: string; created_at: string; guest: string; contact: string; items: CartItem[]; total: number; method: PaymentMethod; status: "Pendente" | "Confirmado" | "pending_confirmation" | "confirmed" | "cancelled"; proof: string | null; transaction_id: string | null };
+export type Contribution = { id: string; created_at: string; guest: string; contact: string; items: CartItem[]; total: number; method: PaymentMethod; status: "Pendente" | "Confirmado" | "pending_confirmation" | "confirmed" | "cancelled" | "awaiting_payment"; proof: string | null; transaction_id: string | null };
 export type Message = { id: string; created_at: string; guest: string; text: string; card_style: CardStyle; gifts: string | null; visible: boolean };
 
 export function useMessages() {

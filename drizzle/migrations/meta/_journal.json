@@ -64,6 +64,13 @@
       "when": 1796393461809,
       "tag": "0008_close_first_admin_and_invite_probe",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796751655363,
+      "tag": "0009_mercadopago_auto_confirm",
+      "breakpoints": true
     }
   ]
 }
