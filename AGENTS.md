@@ -74,4 +74,4 @@ Crie uma aplicação web moderna, elegante e responsiva para site de casamento, 
 - Claim verified-email invites through user_roles and protect principal records with triggers; retain accounts.
 - Use additive schemas and explicit grants; preserve deployed data.
 - Parse guest files locally with SheetJS; do not upload files.
-- Card checkout: server creates an awaiting_payment contribution, uses its id as external_reference; webhook (/api/public/mercadopago-webhook) and return-page check both call confirmPayment (guarded update); why: notifications get lost and return params are untrusted.
+- Card checkout: awaiting_payment row as external_reference; webhook and return check share confirmPayment; notifications get lost.
